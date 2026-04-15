@@ -1,0 +1,251 @@
+/* styles.css */
+
+/* Variáveis de cor */
+:root {
+    --cream: #f7f3ee;
+    --cream-2: #f3efe9;
+    --cream-3: #f9f7f4;
+    --black: #0b0b0b;
+    --muted: #6b6b6b;
+    --gold: #c9a34a;
+    --card-shadow: 0 8px 24px rgba(11, 11, 11, 0.08);
+    --card-shadow-strong: 0 16px 40px rgba(11, 11, 11, 0.12);
+    --glass: rgba(255, 255, 255, 0.6);
+}
+
+/* Reset mínimo para consistência */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    background: var(--cream);
+    color: var(--black);
+}
+
+
+
+
+/* Centralizar textos das sessões */
+section,
+header,
+footer {
+    text-align: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* Variação sutil de cor por sessão */
+#familias {
+    background: linear-gradient(180deg, var(--cream-2), var(--cream));
+    padding: 2rem;
+}
+
+#vitrine {
+    background: linear-gradient(180deg, var(--cream-3), var(--cream-2));
+    padding: 2rem;
+
+}
+
+#mais-vendidos {
+    background: linear-gradient(180deg, #fff, var(--cream-3));
+    padding: 2rem;
+
+}
+
+#occasions {
+    background: linear-gradient(180deg, var(--cream), #fff);
+    padding: 2rem;
+
+}
+
+#fixacao {
+    background: linear-gradient(180deg, var(--cream-2), #fff);
+    padding: 2rem;
+
+}
+
+/* Sombra e bordas para componentes */
+.product-card,
+.family-card,
+.p-6,
+.rounded-2xl {
+    box-shadow: var(--card-shadow);
+    border-radius: 14px;
+    transition: transform .28s cubic-bezier(.2, .9, .3, 1), box-shadow .28s ease;
+}
+
+/* Hover states */
+.product-card:hover,
+.family-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: var(--card-shadow-strong);
+}
+
+/* Botão dourado com micro animação */
+.btn-gold {
+    background: linear-gradient(90deg, var(--gold), #b88f36);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(201, 163, 74, 0.18);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.btn-gold:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(201, 163, 74, 0.22);
+}
+
+/* Animações para imagens dos cards */
+@keyframes floatY {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-6px) scale(1.02);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+.product-card img,
+#mais-vendidos img {
+    transition: transform .4s ease, filter .3s ease;
+    will-change: transform;
+    animation: floatY 6s ease-in-out infinite;
+    border-radius: 10px;
+    background: #fff;
+}
+
+/* Efeito de foco ao passar o mouse na imagem */
+.product-card img:hover,
+#mais-vendidos img:hover {
+    transform: scale(1.04) translateY(-4px);
+    filter: saturate(1.06) contrast(1.02);
+    animation-play-state: paused;
+}
+
+/* Navbar: animação ao rolar */
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    transition: background-color .28s ease, box-shadow .28s ease, transform .28s ease;
+    backdrop-filter: blur(6px);
+}
+
+.site-nav.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 6px 20px rgba(11, 11, 11, 0.06);
+    transform: translateY(0);
+}
+
+/* Navbar links */
+.site-nav .nav-link {
+    transition: color .18s ease, transform .18s ease;
+}
+
+.site-nav .nav-link:hover {
+    transform: translateY(-2px);
+    color: var(--muted);
+}
+
+/* Mobile menu animation */
+#mobile-menu {
+    transition: max-height .32s cubic-bezier(.2, .9, .3, 1), opacity .24s ease;
+    overflow: hidden;
+}
+
+/* Family cards background overlay and subtle reveal */
+.family-card {
+    min-height: 150px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 1.25rem;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.family-card .family-overlay {
+    transition: opacity .28s ease, transform .4s cubic-bezier(.2, .9, .3, 1);
+}
+
+.family-card:hover .family-overlay {
+    opacity: 0.06;
+    transform: scale(1.02);
+}
+
+/* Center content inside family cards */
+.family-content {
+    z-index: 2;
+    text-align: center;
+}
+
+/* Small decorative gradient under section titles */
+section h3 {
+    display: inline-block;
+    position: relative;
+    padding-bottom: 0.6rem;
+}
+
+section h3::after {
+    content: "";
+    display: block;
+    height: 3px;
+    width: 48px;
+    margin: 8px auto 0;
+    background: linear-gradient(90deg, var(--gold), rgba(184, 143, 54, 0.6));
+    border-radius: 4px;
+}
+
+/* Footer subtle elevation */
+footer {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Accessibility: focus outlines */
+a:focus,
+button:focus {
+    outline: 3px solid rgba(201, 163, 74, 0.18);
+    outline-offset: 2px;
+}
+
+/* Responsive tweaks */
+@media (min-width: 768px) {
+    .product-card img {
+        height: 220px;
+        object-fit: contain;
+    }
+
+    #mais-vendidos img {
+        height: 120px;
+    }
+}
+
+@media (max-width: 640px) {
+    .family-card {
+        min-height: 120px;
+        padding: 1rem;
+    }
+
+    section {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+/* Small utility to alternate subtle background tints for product rows */
+.product-row-alt:nth-child(odd) {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.0), rgba(0, 0, 0, 0.01));
+}
+
+/* Extra: smooth scroll behavior for anchor links */
+html {
+    scroll-behavior: smooth;
+}
